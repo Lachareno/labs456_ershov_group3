@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include "minunit.h"
 #include <time.h>
+#include <stdbool.h>
 
 void exchange(void *i, void *j, size_t size) {
     unsigned char *a =  (unsigned char *)i;
@@ -85,6 +86,36 @@ int myStrCmp(char *s1, char *s2) {
     return (unsigned char)s1[i] - (unsigned char)s2[i];
 }
 
+int printArray(int *arr, int size) {
+    for (int i = 0; i < size; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+    return 0;
+}
+
+bool isUnique(int *arr, int size, int x){
+    for (int i = 0; i < size; i++) {
+        if (arr[i] == x) {
+            return false;
+        }
+    }
+    return true;
+}
+
+void addUnique(int **arr, int *size, int x) {
+    if (isUnique(*arr, *size, x)) {
+        *arr = (int *)realloc(*arr, (*size + 1) * sizeof(int));
+        (*arr)[*size] = x;
+        (*size)++;
+    }
+    else {
+        printf("owjslkfdv\n");
+    }
+}
+
+
+
 int main()
 {
     printf("Task 1:\n");
@@ -145,12 +176,34 @@ int main()
 
     printf("%d\n", myStrCmp(s1, s2));
 
+    printf("Task 4: \n");
     // Задание 4. Создайте одномерный динамический массив, заполните его значениями.
     // Напишите функцию, которая добавляет в массив новое значение только при условии,
     // что такого значения в массиве еще нет. Подсказка: при этом размер
     // массива должен увеличиться!
     // Для проверки напишите функцию, которая выводит значения всех элементов на экран
 
+    //что-то такое где-то уже встречалось))
+    srand((unsigned int)time(NULL));
+
+    int startLen, n;
+    scanf("%d %d", &startLen, &n);
+
+    int *arr2 = (int *)malloc((startLen) * sizeof(int));
+    for (int i = 0; i < startLen; i++){
+        arr2[i] = rand() % 100;
+    }
+
+    int size = startLen;
+
+    printArray(arr2, size);
+    for (int i = 0; i < n; i++){
+        int num;
+        scanf("%d", &num);
+        addUnique(&arr2, &size, num);
+        printArray(arr2, size);
+    }
+    free(arr2);
     // Задание 5. Рекурсивные функции.
     // 5a. Напишите рекурсивную функцию вычисления суммы первых N натуральных чисел
     // 5б. Напишите рекурсивную функцию для вычисления N-го числа Фибоначчи

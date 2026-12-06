@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "minunit.h"
+#include <time.h>
 
 void exchange(void *i, void *j, size_t size) {
     unsigned char *a =  (unsigned char *)i;
@@ -64,6 +65,18 @@ MU_TEST_SUITE(test_exchange_suite) {
     MU_RUN_TEST(test_exchange_zero_size);
 }
 
+int find_min(int **arr, int x, int y) {
+    int arr_min = 100000;
+    for (int i = 0; i < x; i++){
+        for (int j = 0; j < y; j++) {
+            if (arr[i][j] < arr_min) {
+                arr_min = arr[i][j];
+            }
+        }
+    }
+    return arr_min;
+}
+
 int main()
 {
     // Задание 1 (творческое). exchange
@@ -73,10 +86,38 @@ int main()
     // При желании: используйте фреймворк наподобие MinUnit https://github.com/siu/minunit
     MU_RUN_SUITE(test_exchange_suite);
     MU_REPORT();
-    printf("%c", MU_EXIT_CODE);
+    printf("%c\n", MU_EXIT_CODE);
 
     // Задание 2. Указатели на массивы в качестве аргументов.
     // Напишите функцию поиска минимального элемента в динамическом двухмерном массиве целых чисел
+    srand((unsigned int)time(NULL));
+    int x, y;
+    scanf("%d %d", &x, &y);
+
+    int **arr = (int **)malloc(x * sizeof(int *));
+    for (int i = 0; i < x; i++) {
+        arr[i] = (int *)malloc(y * sizeof(int));
+    }
+
+    for (int i = 0; i < x; i++) {
+        for (int j = 0; j < y; j++) {
+            arr[i][j] = rand() % 1000 - 500;
+        }
+    }
+
+    printf("%d\n", find_min(arr, x, y));
+
+    for(int i = 0; i < x; i++) {
+        for (int j = 0; j < y; j++) {
+            printf("%d ", arr[i][j]);
+        }
+        printf("\n");
+    }
+
+    for (int i = 0; i < x; i++) {
+        free(arr[i]);
+    }
+    free(arr);
 
     // Задание 3. Напишите функцию сравнения двух строк - `myStrCmp`:
     // Функция должна принимать два указателя на сравниваемые

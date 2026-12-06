@@ -110,11 +110,28 @@ void addUnique(int **arr, int *size, int x) {
         (*size)++;
     }
     else {
-        printf("owjslkfdv\n");
+        printf("chislo uzhe v massive\n");
     }
 }
 
+int sumN(int n){
+    if (n == 0) {
+        return 0;
+    } else {
+        return n + sumN(n - 1);
+    }
+}
 
+int fibonachi(int n) {
+    if (n == 1) {
+        return 0;
+    } else if (n == 2) {
+        return 1;
+    } else {
+        return fibonachi(n - 1) + fibonachi(n - 2);
+    }
+    
+}
 
 int main()
 {
@@ -183,9 +200,6 @@ int main()
     // массива должен увеличиться!
     // Для проверки напишите функцию, которая выводит значения всех элементов на экран
 
-    //что-то такое где-то уже встречалось))
-    srand((unsigned int)time(NULL));
-
     int startLen, n;
     scanf("%d %d", &startLen, &n);
 
@@ -204,10 +218,21 @@ int main()
         printArray(arr2, size);
     }
     free(arr2);
+
+    printf("Task 5:\n");
     // Задание 5. Рекурсивные функции.
     // 5a. Напишите рекурсивную функцию вычисления суммы первых N натуральных чисел
     // 5б. Напишите рекурсивную функцию для вычисления N-го числа Фибоначчи
-
+    int test1, test2;
+    scanf("%d %d", &test1, &test2);
+    if (test1 >= 0) {
+        printf("%d ", sumN(test1));
+    } 
+    if (test2 > 0) {
+        printf("%d", fibonachi(test2));
+    }
+    printf("\n");
+    
     // Задание 6. Возвращение адреса.
     // Напишите функцию, которая находит минимальное значение в массиве,
     // таким образом, чтобы ее вызов можно было использовать слева от знака

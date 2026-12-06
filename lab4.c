@@ -1,0 +1,108 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "minunit.h"
+
+void exchange(void *i, void *j, size_t size) {
+    unsigned char *a =  (unsigned char *)i;
+    unsigned char *b =  (unsigned char *)j;
+    for (int k = 0; k < size; k++) {
+        unsigned char temp = a[k];
+        a[k] = b[k];
+        b[k] = temp;
+    }
+}
+
+MU_TEST(test_exchange_int) {
+    int a = 10, b = 20;
+    exchange(&a, &b, sizeof(int));
+    mu_check(a == 20);
+    mu_check(b == 10);
+}
+
+MU_TEST(test_exchange_negative) {
+    int a = -5, b = 100;
+    exchange(&a, &b, sizeof(int));
+    mu_check(a == 100);
+    mu_check(b == -5);
+}
+
+MU_TEST(test_exchange_double) {
+    double a = 1.5, b = 9.5;
+    exchange(&a, &b, sizeof(double));
+    mu_check(a == 9.5);
+    mu_check(b == 1.5);
+}
+
+MU_TEST(test_exchange_char) {
+    char a = 'A', b = 'Z';
+    exchange(&a, &b, sizeof(char));
+    mu_check(a == 'Z');
+    mu_check(b == 'A');
+}
+
+MU_TEST(test_exchange_array) {
+    int a[] = {1, 2, 3};
+    int b[] = {4, 5, 6};
+    exchange(a, b, sizeof(a));
+    mu_check(a[0] == 4 && a[1] == 5 && a[2] == 6);
+    mu_check(b[0] == 1 && b[1] == 2 && b[2] == 3);
+}
+
+MU_TEST(test_exchange_zero_size) {
+    int a = 7, b = 8;
+    exchange(&a, &b, 0);
+    mu_check(a == 7);
+    mu_check(b == 8);
+}
+
+MU_TEST_SUITE(test_exchange_suite) {
+    MU_RUN_TEST(test_exchange_int);
+    MU_RUN_TEST(test_exchange_negative);
+    MU_RUN_TEST(test_exchange_double);
+    MU_RUN_TEST(test_exchange_char);
+    MU_RUN_TEST(test_exchange_array);
+    MU_RUN_TEST(test_exchange_zero_size);
+}
+
+int main()
+{
+    // Задание 1 (творческое). exchange
+    // Напишите функцию exchange(void *i, void *j, size_t size), которая меняет значения двух ячеек местами.
+    // Местами должны поменяться `size` байт.
+    // Напишите как можно больше тестов для этой функции (не меньше 5)
+    // При желании: используйте фреймворк наподобие MinUnit https://github.com/siu/minunit
+    MU_RUN_SUITE(test_exchange_suite);
+    MU_REPORT();
+    printf("%c", MU_EXIT_CODE);
+
+    // Задание 2. Указатели на массивы в качестве аргументов.
+    // Напишите функцию поиска минимального элемента в динамическом двухмерном массиве целых чисел
+
+    // Задание 3. Напишите функцию сравнения двух строк - `myStrCmp`:
+    // Функция должна принимать два указателя на сравниваемые
+    // строки (возможно, понадобится сказать компилятору, что функция
+    // не имеет права модифицировать содержимое строк)
+    // Функция должна возвращать отрицательное значение, если
+    // первая строка лексиграфически меньше второй, 0 - если они равны
+    // и положительное значение, если первая строка больше второй.
+    // Вспомните, что признаком конца строки является нулевой байт.
+    // Пользоваться функцией `strcmp` из библиотеки нельзя
+
+    // Задание 4. Создайте одномерный динамический массив, заполните его значениями.
+    // Напишите функцию, которая добавляет в массив новое значение только при условии,
+    // что такого значения в массиве еще нет. Подсказка: при этом размер
+    // массива должен увеличиться!
+    // Для проверки напишите функцию, которая выводит значения всех элементов на экран
+
+    // Задание 5. Рекурсивные функции.
+    // 5a. Напишите рекурсивную функцию вычисления суммы первых N натуральных чисел
+    // 5б. Напишите рекурсивную функцию для вычисления N-го числа Фибоначчи
+
+    // Задание 6. Возвращение адреса.
+    // Напишите функцию, которая находит минимальное значение в массиве,
+    // таким образом, чтобы ее вызов можно было использовать слева от знака
+    // равенства: *myMin(параметры) = 0;
+    // подсказка: функция должна возвращать указатель
+
+    return 0;
+}

@@ -133,6 +133,16 @@ int fibonachi(int n) {
     
 }
 
+int *myMin(int *arr, int size){
+    int minIdx = 0;
+    for (int i = 1; i < size; i++) {
+        if (arr[i] < arr[minIdx]) {
+            minIdx = i;
+        }
+    }
+    return &arr[minIdx];
+}
+
 int main()
 {
     printf("Task 1:\n");
@@ -232,12 +242,21 @@ int main()
         printf("%d", fibonachi(test2));
     }
     printf("\n");
-    
+
+    printf("Task 6:\n");
     // Задание 6. Возвращение адреса.
     // Напишите функцию, которая находит минимальное значение в массиве,
     // таким образом, чтобы ее вызов можно было использовать слева от знака
     // равенства: *myMin(параметры) = 0;
     // подсказка: функция должна возвращать указатель
-
+    int arr3[10];
+    for (int i = 0; i < 10; i++){
+        int num;
+        scanf("%d", &num);
+        arr3[i] = num;
+    }
+    printArray(arr3, 10);
+    *myMin(arr3, 10) = 0;
+    printArray(arr3, 10);
     return 0;
 }

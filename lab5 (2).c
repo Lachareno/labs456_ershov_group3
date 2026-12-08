@@ -87,6 +87,71 @@ int readValue(double ans, double* result, int* stopChar) {
     return 0;
 }
 
+void swapBytes(char* a, char* b, size_t size) {
+    size_t i;
+    for (i = 0; i < size; i++) {
+        char temp = a[i];
+        a[i] = b[i];
+        b[i] = temp;
+    }
+}
+
+void sort(void* arr, int count, size_t elemSize, char (*cmp)(void*, void*)) {
+    int i, j;
+    char* bytes = (char*)arr;
+
+    if (arr == NULL || cmp == NULL || count <= 1 || elemSize == 0) {
+        return;
+    }
+
+    for (i = 0; i < count - 1; i++) {
+        for (j = 0; j < count - 1 - i; j++) {
+            char* elem1 = bytes + j * elemSize;
+            char* elem2 = bytes + (j + 1) * elemSize;
+            if (cmp(elem1, elem2) > 0) {
+                swapBytes(elem1, elem2, elemSize);
+            }
+        }
+    }
+}
+
+char cmpInt(void* a, void* b) {
+    int x = *(int*)a;
+    int y = *(int*)b;
+    if (x < y) {
+        return -1;
+    }
+    if (x > y) {
+        return 1;
+    }
+    return 0;
+}
+
+char cmpDouble(void* a, void* b) {
+    double x = *(double*)a;
+    double y = *(double*)b;
+    if (x < y) {
+        return -1;
+    }
+    if (x > y) {
+        return 1;
+    }
+    return 0;
+}
+
+char cmpStr(void* a, void* b) {
+    char* s1 = *(char**)a;
+    char* s2 = *(char**)b;
+    int res = strcmp(s1, s2);
+    if (res < 0) {
+        return -1;
+    }
+    if (res > 0) {
+        return 1;
+    }
+    return 0;
+}
+
 int main()
 {
     // --- Задание 1. Указатель на функцию. "Калькулятор" ---
@@ -235,14 +300,43 @@ int main()
     }
     */
 
+    {
+        int a[] = {5, 7, 3, -1, 2, 3};
+        int aLen = 6;
+        int i;
+        sort((void*)a, aLen, sizeof(int), cmpInt);
+        for (i = 0; i < aLen; i++) {
+            printf("%d ", a[i]);
+        }
+        printf("\n");
+    }
+
     // Задание 2б. По аналогии с 8а создайте вспомогательную
     // функцию cmpDouble. Примените функцию сортировки к массиву дробных чисел
-
+    {
+        double d[] = {3.14, -2.5, 0.0, 1.5, -0.1};
+        int dLen = 5;
+        int i;
+        sort((void*)d, dLen, sizeof(double), cmpDouble);
+        for (i = 0; i < dLen; i++) {
+            printf("%g ", d[i]);
+        }
+        printf("\n");
+    }
     // Задание 2в. По аналогии с 8а создайте вспомогательные
     // функцию cmpStr; вызовите написанную ранее функцию
     // для сортировки массива указателей на строки.
     //  char* arStr[] = {"QQQ", "SDF", "ABC"...};
-
+    {
+        char* arStr[] = {"QQQ", "SDF", "ABC", "XYZ", "AAA"};
+        int strLen = 5;
+        int i;
+        sort((void*)arStr, strLen, sizeof(char*), cmpStr);
+        for (i = 0; i < strLen; i++) {
+            printf("%s ", arStr[i]);
+        }
+        printf("\n");
+    }
     // --- Задание 3. Массивы указателей на функцию ---
     // Напишите несколько функций вида
     // int calcNumber(int);

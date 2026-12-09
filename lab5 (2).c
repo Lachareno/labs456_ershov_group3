@@ -152,196 +152,222 @@ char cmpStr(void* a, void* b) {
     return 0;
 }
 
+int calcNunber(int n) {
+    return n + 10;
+}
+
+int calcAnotherNumber(int n) {
+    return n * 3;
+}
+
+int calcSquare(int n) {
+    return pow(n, 2);
+}
+
+int calcMinus(int n) {
+    return -n;
+}
+
 int main()
 {
-    // --- Задание 1. Указатель на функцию. "Калькулятор" ---
-    // Напишите функции:
-    // 1) sum - принимает два значения типа double и возвращает сумму
-    // 2) sub - разность
-    // 3) mul - произведение
-    // 4) div - результат деления
-    // 5) возведение в степень - можно воспользоваться pow() из <math.h>
+    // // --- Задание 1. Указатель на функцию. "Калькулятор" ---
+    // // Напишите функции:
+    // // 1) sum - принимает два значения типа double и возвращает сумму
+    // // 2) sub - разность
+    // // 3) mul - произведение
+    // // 4) div - результат деления
+    // // 5) возведение в степень - можно воспользоваться pow() из <math.h>
 
-    // Сделайте интерфейс калькулятора.
-    // Пока пользователь хочет пользоваться калькулятором (пока не введёт символ 'x'),
-    // он может вводить два значения (два числа) и знак операции;
-    // результат выводится на экран.
-    // Также пользователь может вводить в качестве одного из значений ANS,
-    // что соответствует последнему результату вычислений.
-    // Если ввод некорректный, нужно сообщить об этом пользователю и продолжить работу
+    // // Сделайте интерфейс калькулятора.
+    // // Пока пользователь хочет пользоваться калькулятором (пока не введёт символ 'x'),
+    // // он может вводить два значения (два числа) и знак операции;
+    // // результат выводится на экран.
+    // // Также пользователь может вводить в качестве одного из значений ANS,
+    // // что соответствует последнему результату вычислений.
+    // // Если ввод некорректный, нужно сообщить об этом пользователю и продолжить работу
 
-    /* Пример:
-        (пользователь) 1 + 4
-        (вывод) 5
-        (пользователь) 3 * ANS
-        (вывод) 15
-        (пользователь) 3++
-        (вывод) incorrect input, please try again
-        (пользователь) x
-        (вывод) bye bye
-    */
-    double ans = 0;
+    // /* Пример:
+    //     (пользователь) 1 + 4
+    //     (вывод) 5
+    //     (пользователь) 3 * ANS
+    //     (вывод) 15
+    //     (пользователь) 3++
+    //     (вывод) incorrect input, please try again
+    //     (пользователь) x
+    //     (вывод) bye bye
+    // */
+    // double ans = 0;
 
-    while (1) {
-        double a, b, res;
-        char op;
-        int ch, status, stopChar;
-        double (*func)(double, double) = NULL;
+    // while (1) {
+    //     double a, b, res;
+    //     char op;
+    //     int ch, status, stopChar;
+    //     double (*func)(double, double) = NULL;
 
-        status = readValue(ans, &a, &stopChar);
-        if (status == -1) {
-            break;
-        }
-        if (status == 2) {
-            if (stopChar == '\n' || stopChar == EOF || checkEndOfLine()) {
-                printf("bye bye\n");
-                break;
-            }
-            printf("incorrect input, please try again\n");
-            continue;
-        }
-        if (status == 0 || stopChar == '\n' || stopChar == EOF) {
-            if (stopChar != '\n' && stopChar != EOF) {
-                checkEndOfLine();
-            }
-            printf("incorrect input, please try again\n");
-            continue;
-        }
+    //     status = readValue(ans, &a, &stopChar);
+    //     if (status == -1) {
+    //         break;
+    //     }
+    //     if (status == 2) {
+    //         if (stopChar == '\n' || stopChar == EOF || checkEndOfLine()) {
+    //             printf("bye bye\n");
+    //             break;
+    //         }
+    //         printf("incorrect input, please try again\n");
+    //         continue;
+    //     }
+    //     if (status == 0 || stopChar == '\n' || stopChar == EOF) {
+    //         if (stopChar != '\n' && stopChar != EOF) {
+    //             checkEndOfLine();
+    //         }
+    //         printf("incorrect input, please try again\n");
+    //         continue;
+    //     }
 
-        ch = skipSpaces();
-        if (ch == '\n' || ch == EOF) {
-            printf("incorrect input, please try again\n");
-            continue;
-        }
-        op = (char)ch;
+    //     ch = skipSpaces();
+    //     if (ch == '\n' || ch == EOF) {
+    //         printf("incorrect input, please try again\n");
+    //         continue;
+    //     }
+    //     op = (char)ch;
 
-        status = readValue(ans, &b, &stopChar);
-        if (status == -1) {
-            printf("incorrect input, please try again\n");
-            break;
-        }
-        if (status != 1) {
-            if (stopChar != '\n' && stopChar != EOF) {
-                checkEndOfLine();
-            }
-            printf("incorrect input, please try again\n");
-            continue;
-        }
-        if (stopChar != '\n' && stopChar != EOF && !checkEndOfLine()) {
-            printf("incorrect input, please try again\n");
-            continue;
-        }
+    //     status = readValue(ans, &b, &stopChar);
+    //     if (status == -1) {
+    //         printf("incorrect input, please try again\n");
+    //         break;
+    //     }
+    //     if (status != 1) {
+    //         if (stopChar != '\n' && stopChar != EOF) {
+    //             checkEndOfLine();
+    //         }
+    //         printf("incorrect input, please try again\n");
+    //         continue;
+    //     }
+    //     if (stopChar != '\n' && stopChar != EOF && !checkEndOfLine()) {
+    //         printf("incorrect input, please try again\n");
+    //         continue;
+    //     }
 
-        switch (op) {
-        case '+':
-            func = sum;
-            break;
-        case '-':
-            func = sub;
-            break;
-        case '*':
-            func = mul;
-            break;
-        case '/':
-            func = div;
-            break;
-        case '^':
-            func = power;
-            break;
-        default:
-            func = NULL;
-            break;
-        }
+    //     switch (op) {
+    //     case '+':
+    //         func = sum;
+    //         break;
+    //     case '-':
+    //         func = sub;
+    //         break;
+    //     case '*':
+    //         func = mul;
+    //         break;
+    //     case '/':
+    //         func = div;
+    //         break;
+    //     case '^':
+    //         func = power;
+    //         break;
+    //     default:
+    //         func = NULL;
+    //         break;
+    //     }
 
-        if (func == NULL) {
-            printf("incorrect input, please try again\n");
-            continue;
-        }
+    //     if (func == NULL) {
+    //         printf("incorrect input, please try again\n");
+    //         continue;
+    //     }
 
-        if (op == '/' && b == 0) {
-            printf("incorrect input, please try again\n");
-            continue;
-        }
+    //     if (op == '/' && b == 0) {
+    //         printf("incorrect input, please try again\n");
+    //         continue;
+    //     }
 
-        res = func(a, b);
-        if (!isfinite(res)) {
-            printf("incorrect input, please try again\n");
-            continue;
-        }
-        if (res == 0) {
-            res = 0;
-        }
-        ans = res;
-        printf("%g\n", ans);
-    }
+    //     res = func(a, b);
+    //     if (!isfinite(res)) {
+    //         printf("incorrect input, please try again\n");
+    //         continue;
+    //     }
+    //     if (res == 0) {
+    //         res = 0;
+    //     }
+    //     ans = res;
+    //     printf("%g\n", ans);
+    // }
 
 
-    // --- Задание 2. Указатель на функцию в качестве аргумента ---
-    // 2а. Реализуйте функцию сортировки любых объектов sort, которая принимает следующие параметры:
-    // 1) указатель на первый сортируемый элемент (void*)
-    // 2) количество сортируемых элементов
-    // 3) размер элемента в байтах
-    // 4) указатель на функцию сравнения элементов, которая принимает также два указателя и возвращает char
-    //    (отрицательный, 0 или положительный)
+    // // --- Задание 2. Указатель на функцию в качестве аргумента ---
+    // // 2а. Реализуйте функцию сортировки любых объектов sort, которая принимает следующие параметры:
+    // // 1) указатель на первый сортируемый элемент (void*)
+    // // 2) количество сортируемых элементов
+    // // 3) размер элемента в байтах
+    // // 4) указатель на функцию сравнения элементов, которая принимает также два указателя и возвращает char
+    // //    (отрицательный, 0 или положительный)
 
-    // В качестве примера напишите функцию cmpInt,
-    // которая принимает два void указателя и
-    // возвращает тип char - результат сравнения:
-    // <0 - первый элемент меньше, чем второй
-    // =0 - равны
-    // >0 - первый элемент больше, чем второй
+    // // В качестве примера напишите функцию cmpInt,
+    // // которая принимает два void указателя и
+    // // возвращает тип char - результат сравнения:
+    // // <0 - первый элемент меньше, чем второй
+    // // =0 - равны
+    // // >0 - первый элемент больше, чем второй
 
-    // Пример использования:
-    /*
+    // // Пример использования:
+    // /*
+    // {
+    //     int a = {5, 7, 3, -1, 2, 3};
+    //     int aLen = 6;
+    //     sort((void*)a, aLen, sizeof(int), cmpInt);
+    // }
+    // */
+
+    // {
+    //     int a[] = {5, 7, 3, -1, 2, 3};
+    //     int aLen = 6;
+    //     int i;
+    //     sort((void*)a, aLen, sizeof(int), cmpInt);
+    //     for (i = 0; i < aLen; i++) {
+    //         printf("%d ", a[i]);
+    //     }
+    //     printf("\n");
+    // }
+
+    // // Задание 2б. По аналогии с 8а создайте вспомогательную
+    // // функцию cmpDouble. Примените функцию сортировки к массиву дробных чисел
+    // {
+    //     double d[] = {3.14, -2.5, 0.0, 1.5, -0.1};
+    //     int dLen = 5;
+    //     int i;
+    //     sort((void*)d, dLen, sizeof(double), cmpDouble);
+    //     for (i = 0; i < dLen; i++) {
+    //         printf("%g ", d[i]);
+    //     }
+    //     printf("\n");
+    // }
+    // // Задание 2в. По аналогии с 8а создайте вспомогательные
+    // // функцию cmpStr; вызовите написанную ранее функцию
+    // // для сортировки массива указателей на строки.
+    // //  char* arStr[] = {"QQQ", "SDF", "ABC"...};
+    // {
+    //     char* arStr[] = {"QQQ", "SDF", "ABC", "XYZ", "AAA"};
+    //     int strLen = 5;
+    //     int i;
+    //     sort((void*)arStr, strLen, sizeof(char*), cmpStr);
+    //     for (i = 0; i < strLen; i++) {
+    //         printf("%s ", arStr[i]);
+    //     }
+    //     printf("\n");
+    // }
+    // // --- Задание 3. Массивы указателей на функцию ---
+    // // Напишите несколько функций вида
+    // // int calcNumber(int);
+    // // int calcAnotherNumber(int);
+    // // и так далее
+
     {
-        int a = {5, 7, 3, -1, 2, 3};
-        int aLen = 6;
-        sort((void*)a, aLen, sizeof(int), cmpInt);
-    }
-    */
-
-    {
-        int a[] = {5, 7, 3, -1, 2, 3};
-        int aLen = 6;
-        int i;
-        sort((void*)a, aLen, sizeof(int), cmpInt);
-        for (i = 0; i < aLen; i++) {
-            printf("%d ", a[i]);
+        int(*funcs[])(int) = {calcNunber, calcAnotherNumber, calcSquare, calcMinus};
+        int funcsCount = 4;
+        int value = 5;
+        
+        for (int i = 0; i < funcsCount; i++) {
+            printf("funcs[%d](%d) = %d\n", i, value, funcs[i](value));
         }
-        printf("\n");
     }
-
-    // Задание 2б. По аналогии с 8а создайте вспомогательную
-    // функцию cmpDouble. Примените функцию сортировки к массиву дробных чисел
-    {
-        double d[] = {3.14, -2.5, 0.0, 1.5, -0.1};
-        int dLen = 5;
-        int i;
-        sort((void*)d, dLen, sizeof(double), cmpDouble);
-        for (i = 0; i < dLen; i++) {
-            printf("%g ", d[i]);
-        }
-        printf("\n");
-    }
-    // Задание 2в. По аналогии с 8а создайте вспомогательные
-    // функцию cmpStr; вызовите написанную ранее функцию
-    // для сортировки массива указателей на строки.
-    //  char* arStr[] = {"QQQ", "SDF", "ABC"...};
-    {
-        char* arStr[] = {"QQQ", "SDF", "ABC", "XYZ", "AAA"};
-        int strLen = 5;
-        int i;
-        sort((void*)arStr, strLen, sizeof(char*), cmpStr);
-        for (i = 0; i < strLen; i++) {
-            printf("%s ", arStr[i]);
-        }
-        printf("\n");
-    }
-    // --- Задание 3. Массивы указателей на функцию ---
-    // Напишите несколько функций вида
-    // int calcNumber(int);
-    // int calcAnotherNumber(int);
-    // и так далее
 
     // Объявите и проинициализируйте массив указателей на функции.
     // Вызовите различные функции из массива

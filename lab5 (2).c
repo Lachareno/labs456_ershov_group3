@@ -5,6 +5,8 @@
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
+#include "book.h"
 
 double sum(double a, double b) {
     return a + b;
@@ -18,7 +20,7 @@ double mul(double a, double b) {
     return a * b;
 }
 
-double div(double a, double b) {
+double myDiv(double a, double b) {
     return a / b;
 }
 
@@ -168,6 +170,22 @@ int calcMinus(int n) {
     return -n;
 }
 
+void fillBook(Book* book, const char* author, const char* title, int year, double price, const char* category) {
+    snprintf(book->author, sizeof(book->author), "%s", author);
+    snprintf(book->title, sizeof(book->title), "%s", title);
+    book->year = year;
+    book->price = price;
+    snprintf(book->category, sizeof(book->category), "%s", category);
+}
+
+void printBook(const Book* book) {
+    printf("Title: %s\n", book->title);
+    printf("Author: %s\n", book->author);
+    printf("Year: %d\n", book->year);
+    printf("Price: %.2f\n", book->price);
+    printf("Category: %s\n\n", book->category);
+}
+
 int main()
 {
     // --- Задание 1. Указатель на функцию. "Калькулятор" ---
@@ -259,7 +277,7 @@ int main()
             func = mul;
             break;
         case '/':
-            func = div;
+            func = myDiv;
             break;
         case '^':
             func = power;
@@ -387,6 +405,16 @@ int main()
 
     // Задание 4г. Напишите функцию, выводящую на экран реквизиты книги.
     // Подумайте, как эффективнее передавать экземпляр Book в функцию.
+    {
+        Book book1;
+        Book* book2 = malloc(sizeof(Book));
 
+        fillBook(&book1, "Brian Kernighan, Dennis Ritchie", "The C Programming Language", 1988, 1200.5, "Programming");
+        printBook(&book1);
+
+        fillBook(book2, "Joanne Rowling", "Harry Potter and the Philosopher's Stone", 1997, 1250.0, "Fantasy");
+        printBook(book2);
+        free(book2);
+    }
     return 0;
 }

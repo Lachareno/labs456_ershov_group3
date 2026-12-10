@@ -170,7 +170,7 @@ int calcMinus(int n) {
     return -n;
 }
 
-void fillBook(Book* book, const cha * author, const char* title, int year, double price, const char* category) {
+void fillBook(Book* book, const char* author, const char* title, int year, double price, const char* category) {
     snprintf(book->author, sizeof(book->author), "%s", author);
     snprintf(book->title, sizeof(book->title), "%s", title);
     book->year = year;

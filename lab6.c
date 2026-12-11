@@ -265,6 +265,195 @@ void editBook(Book* books, int count) {
     printf("  [~] Книга #%d обновлена!\n", number);
 }
 
+void saveToFile(const Book* books, int count) {
+    char filename[128];
+    FILE* f;
+    int i;
+
+    printf("\n+--------------------------------------------+\n");
+    printf("|         СОХРАНЕНИЕ КАРТОТЕКИ В ФАЙЛ        |\n");
+    printf("+--------------------------------------------+\n");
+
+    printf("  Введите имя файла > ");
+    readLine(filename, sizeof(filename));
+    if (filename[0] == '\0') {
+        printf("  [!] Пустое имя файла!\n");
+        return;
+    }
+
+    f = fopen(filename, "w");
+    if (f == NULL) {
+        printf("  [!] Не удалось открыть файл для записи!\n");
+        return;
+    }
+
+    fprintf(f, "%d\n", count);
+    for (i = 0; i < count; i++) {
+        fprintf(f, "%s\n", books[i].title[0] != '\0' ? books[i].title : "-");
+        fprintf(f, "%s\n", books[i].author[0] != '\0' ? books[i].author : "-");
+        fprintf(f, "%d\n", books[i].year);
+        fprintf(f, "%.2f\n", books[i].price);
+        fprintf(f, "%s\n", books[i].category[0] != '\0' ? books[i].category : "-");
+    }
+
+    fclose(f);
+    printf("+--------------------------------------------+\n");
+    printf("  [+] Сохранено книг: %d\n", count);
+}
+
+void loadFromFile(Book** books, int* count) {
+    char filename[128];
+    FILE* f;
+    int fileCount, i;
+    Book* loaded;
+
+    printf("\n+--------------------------------------------+\n");
+    printf("|         ЗАГРУЗКА КАРТОТЕКИ ИЗ ФАЙЛА        |\n");
+    printf("+--------------------------------------------+\n");
+
+    printf("  Введите имя файла > ");
+    readLine(filename, sizeof(filename));
+    if (filename[0] == '\0') {
+        printf("  [!] Пустое имя файла!\n");
+        return;
+    }
+
+    f = fopen(filename, "r");
+    if (f == NULL) {
+        printf("  [!] Не удалось открыть файл для чтения!\n");
+        return;
+    }
+
+    if (fscanf(f, "%d", &fileCount) != 1 || fileCount < 0) {
+        fclose(f);
+        printf("  [!] Некорректный формат файла!\n");
+        return;
+    }
+
+    if (fileCount == 0) {
+        free(*books);
+        *books = NULL;
+        *count = 0;
+        fclose(f);
+        printf("  [i] Файл пуст, загружено 0 книг.\n");
+        return;
+    }
+
+    loaded = malloc(fileCount * sizeof(Book));
+    if (loaded == NULL) {
+        fclose(f);
+        printf("  [!] Ошибка выделения памяти!\n");
+        return;
+    }
+
+    for (i = 0; i < fileCount; i++) {
+        if (fscanf(f, " %99[^\n]", loaded[i].title) != 1 ||
+            fscanf(f, " %63[^\n]", loaded[i].author) != 1 ||
+            fscanf(f, "%d", &loaded[i].year) != 1 ||
+            fscanf(f, "%lf", &loaded[i].price) != 1 ||
+            fscanf(f, " %39[^\n]", loaded[i].category) != 1) {
+            free(loaded);
+            fclose(f);
+            printf("  [!] Ошибка чтения данных из файла!\n");
+            return;
+        }
+    }
+
+    free(*books);
+    *books = loaded;
+    *count = fileCount;
+    fclose(f);
+
+    printf("+--------------------------------------------+\n");
+    printf("  [+] Загружено книг: %d\n", *count);
+}
+
+typedef enum SortField {
+    SORT_TITLE = 1,
+    SORT_AUTHOR,
+    SORT_YEAR,
+    SORT_PRICE,
+    SORT_CATEGORY
+} SortField;
+
+int compareBooks(Book* a, Book* b, SortField field) {
+    switch (field) {
+        case SORT_TITLE:
+            return strcmp(a->title, b->title);
+        case SORT_AUTHOR:
+            return strcmp(a->author, b->author);
+        case SORT_YEAR:
+            if (a->year < b->year) return -1;
+            if (a->year > b->year) return 1;
+            return 0;
+        case SORT_PRICE:
+            if (a->price < b->price) return -1;
+            if (a->price > b->price) return 1;
+            return 0;
+        case SORT_CATEGORY:
+            return strcmp(a->category, b->category);
+        default:
+            return 0;
+    }
+}
+
+void sortBooks(Book* books, int count, SortField field) {
+    if (books == NULL || count < 2) {
+        return;
+    }
+
+    for(int i = 0; i < count - 1; i++) {
+        for(int j = 0; j < count - 1 - i; j++) {
+            if(compareBooks(&books[j], &books[j + 1], field) > 0) {
+                Book temp = books[j];
+                books[j] = books[j + 1];
+                books[j + 1] = temp;
+            }
+        }
+    }
+}
+
+void sortMenu(Book* books, int count) {
+    int choise;
+
+    printf("\n+--------------------------------------------+\n");
+    printf("|            СОРТИРОВКА КАРТОТЕКИ            |\n");
+    printf("+--------------------------------------------+\n");
+    if (count < 2) {
+        printf("  [!] Для сортировки нужно минимум 2 книги!\n");
+        return;
+    }
+
+    printf("  По какому полю сортировать?\n");
+    printf("  [1] Название\n");
+    printf("  [2] Автор\n");
+    printf("  [3] Год\n");
+    printf("  [4] Цена\n");
+    printf("  [5] Категория\n");
+    printf("  [0] Отмена\n");
+    printf("  Выбор > ");
+
+    while (1) {
+        int res = scanf("%d", &choise);
+        if (res == EOF) {
+            return;
+        }
+        if (!checkEndOfLine() || res != 1 || choise < 0 || choise > 5) {
+            printf("  [!] Некорректный выбор, повторите > ");
+            continue;
+        }
+        break;
+    }
+
+    if (choise == 0) {
+        printf("  [i] Сортировка отменена.\n");
+        return;
+    }
+    sortBooks(books, count, (SortField)choise);
+    printf("+--------------------------------------------+\n");
+    printf("  [+] Картотека отсортирована!\n\n");
+    printBooks(books, count);
+}
 
 int main()
 {
@@ -314,9 +503,22 @@ int main()
             case 4:
                 editBook(books, count);
                 break;
+            case 5:
+                saveToFile(books, count);
+                break;
+            case 6:
+                loadFromFile(&books, &count);
+                break;
             case 0:
                 free(books);
                 return 0;
+            // Задание 2. Предоставьте пользователю возможность выводить перечень книг
+            // в определенном порядке - напишите функцию (функции) сортировки массива
+            // по любому из полей структуры.
+            // Замечание: признак "по какому полю сортируем" можно ввести с помощью перечисления (enum)
+            case 7:
+                sortMenu(books, count);
+                break;
             default:
                 printf("  [!] Неизвестный пункт меню.\n");
                 break;
@@ -325,8 +527,4 @@ int main()
 
     free(books);
 
-    // Задание 2. Предоставьте пользователю возможность выводить перечень книг
-    // в определенном порядке - напишите функцию (функции) сортировки массива
-    // по любому из полей структуры.
-    // Замечание: признак "по какому полю сортируем" можно ввести с помощью перечисления (enum)
 }
